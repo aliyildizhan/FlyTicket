@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>FlyTicket</h1>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <form id="search-form">
+                <select id="from-city" required>
+                    <option value="">From (Origin)</option>
+                </select>
+                
+                <select id="to-city" required>
+                    <option value="">To (Destination)</option>
+                </select>
+
+                <input type="date" id="flight-date" required>
+                <button type="submit">Search Flights</button>
+            </form>
+        </section>
+
+        <section class="results-section">
+            <h2>Available Flights</h2>
+            <div id="flights-container" class="flights-grid">
+                </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

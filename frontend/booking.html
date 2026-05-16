@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket - Book Your Flight</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>FlyTicket Booking</h1>
+        <p>Complete your passenger details to reserve your seat</p>
+    </header>
+
+    <main>
+        <section class="search-section" style="max-width: 600px; margin: 0 auto;">
+            <a href="index.html" style="display: inline-block; margin-bottom: 15px; text-decoration: none; color: #0056b3; font-weight: bold;">⬅ Back to Home Page</a>
+            <h2 id="flight-display">Booking Flight: Loading...</h2>
+            <br>
+            
+            <form id="booking-form" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" id="passenger-name" placeholder="First Name" required>
+                <input type="text" id="passenger-surname" placeholder="Last Name" required>
+                <input type="email" id="passenger-email" placeholder="Email Address" required>
+                <input type="text" id="seat-number" placeholder="Seat Number (e.g., 12A - Optional)">
+                
+                <button type="submit" id="submit-btn">Confirm Booking</button>
+            </form>
+
+            <div id="message-box" style="margin-top: 20px; font-weight: bold; text-align: center;"></div>
+        </section>
+    </main>
+
+    <script src="booking.js"></script>
+</body>
+</html>

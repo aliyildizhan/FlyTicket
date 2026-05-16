@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin specific styles */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        .danger-btn { background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .danger-btn:hover { background-color: #c82333; }
+        .logout-btn { float: right; background: #dc3545; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <header style="background-color: #343a40;">
+        <button id="logout-btn" class="logout-btn">Logout</button>
+        <h1>Flight Management</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <h2>Add New Flight</h2>
+            <br>
+            <form id="add-flight-form">
+                <input type="text" id="new-flight-id" placeholder="Flight ID (e.g. TK-202)" required>
+                <select id="new-from-city" required>
+                    <option value="">From...</option>
+                </select>
+                <select id="new-to-city" required>
+                    <option value="">To...</option>
+                </select>
+                
+                <div style="display: flex; gap: 10px; margin-top: 10px; width: 100%;">
+                    <label>Depart: <input type="datetime-local" id="new-depart" required></label>
+                    <label>Arrive: <input type="datetime-local" id="new-arrive" required></label>
+                    <input type="text" id="new-price" placeholder="Price (TRY)" required>
+                    <input type="number" id="new-seats" placeholder="Total Seats" required>
+                </div>
+                
+                <button type="submit" style="margin-top: 15px; background-color: #343a40;">Create Flight</button>
+            </form>
+            <div id="add-message" style="margin-top: 10px; font-weight: bold;"></div>
+        </section>
+
+        <section id="edit-flight-section" class="search-section" style="display: none; background-color: #fff8e1; border-left: 5px solid #ffc107; margin-top: 2rem;">
+            <h2>Edit Flight: <span id="edit-flight-id-display"></span></h2>
+            <br>
+            <form id="edit-flight-form">
+                <input type="hidden" id="edit-flight-id"> 
+                
+                <select id="edit-from-city" required></select>
+                <select id="edit-to-city" required></select>
+                
+                <div style="display: flex; gap: 10px; margin-top: 10px; width: 100%;">
+                    <label>Depart: <input type="datetime-local" id="edit-depart" required></label>
+                    <label>Arrive: <input type="datetime-local" id="edit-arrive" required></label>
+                    <input type="text" id="edit-price" placeholder="Price (TRY)" required>
+                    <input type="number" id="edit-seats" placeholder="Total Seats" required>
+                </div>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button type="submit" style="background-color: #ffc107; color: black;">Save Changes</button>
+                    <button type="button" id="cancel-edit-btn" style="background-color: #6c757d;">Cancel</button>
+                </div>
+            </form>
+            <div id="edit-message" style="margin-top: 10px; font-weight: bold;"></div>
+        </section>
+
+        <section class="results-section">
+            <h2>Current Flights</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Flight ID</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Depart</th>
+                        <th>Arrive</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-flights-table">
+                    </tbody>
+            </table>
+        </section>
+
+        <section class="results-section" style="margin-top: 2rem;">
+            <h2>Recent Passenger Bookings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Passenger</th>
+                        <th>Email</th>
+                        <th>Flight ID</th>
+                        <th>Route</th>
+                        <th>Seat</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-bookings-table">
+                    </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
